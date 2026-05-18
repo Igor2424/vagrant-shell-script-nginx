@@ -116,9 +116,9 @@ server {
 
 ---
 
-## Acessando o Site
+## Acesso ao Site
 
-Após `vagrant up` concluir, acesse o site de **duas formas**:
+Após `vagrant up` concluir, aceder ao site de **duas formas**:
 
 ### Opção 1 — IP privado da VM (recomendado)
 
