@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ViaCEP – Exemplo jQuery</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 16px; }
+    h1   { color: #2c3e50; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    button { margin-top: 16px; padding: 10px 24px; background: #2980b9; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1a6fa0; }
+    #resultado { margin-top: 24px; background: #f4f4f4; padding: 16px; border-radius: 4px; display: none; }
+    #resultado pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <h1>Consulta de CEP – ViaCEP</h1>
+  <p>Digite um CEP para consultar os dados de endereço via <strong>ViaCEP API</strong>.</p>
+
+  <label for="cep">CEP:</label>
+  <input type="text" id="cep" maxlength="9" placeholder="Ex.: 01310-100" />
+
+  <button onclick="buscarCep()">Buscar</button>
+
+  <div id="resultado">
+    <strong>Resultado:</strong>
+    <pre id="json"></pre>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    function limparCep(cep) {
+      return cep.replace(/\D/g, '');
+    }
+
+    function buscarCep() {
+      var cep = limparCep($('#cep').val());
+
+      if (cep.length !== 8) {
+        alert('CEP inválido. Digite 8 dígitos.');
+        return;
+      }
+
+      $.getJSON('https://viacep.com.br/ws/' + cep + '/json/', function(dados) {
+        if ('erro' in dados) {
+          $('#json').text('CEP não encontrado.');
+        } else {
+          $('#json').text(JSON.stringify(dados, null, 2));
+        }
+        $('#resultado').fadeIn();
+      }).fail(function() {
+        alert('Erro ao consultar o CEP. Verifique sua conexão.');
+      });
+    }
+
+    // Permite pressionar Enter no campo CEP
+    $('#cep').on('keypress', function(e) {
+      if (e.which === 13) buscarCep();
+    });
+  </script>
+</body>
+</html>

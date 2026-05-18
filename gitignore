@@ -1,0 +1,15 @@
+# Vagrant
+.vagrant/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs do Nginx (se copiados localmente)
+*.log
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
